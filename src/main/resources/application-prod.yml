@@ -1,0 +1,13 @@
+# Profilo di sviluppo: console H2 attiva su http://localhost:8080/h2-console
+# JDBC URL: jdbc:h2:mem:smartparking  -  user: sa  -  password: (vuota)
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+
+logging:
+  level:
+    com.example.smartparking: DEBUG

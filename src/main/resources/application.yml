@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: smart-parking
+  profiles:
+    # Il profilo "dev" abilita la console H2. In produzione avviare con --spring.profiles.active=prod
+    default: prod
+  datasource:
+    url: jdbc:h2:mem:smartparking;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    defer-datasource-initialization: true
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+  h2:
+    console:
+      enabled: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+app:
+  jwt:
+    # Chiave HMAC codificata in Base64 (>= 256 bit). SOLO PER SVILUPPO: in produzione impostare JWT_SECRET.
+    secret: ${JWT_SECRET:OCooobUX2AhN+lNI5dkxzx+SA7rKuBkx4xV57DvCGOy+UoXaieoZFd809qpbsY5D}
+    expiration: ${JWT_EXPIRATION:1h}
+    issuer: smart-parking-api
+
+logging:
+  level:
+    com.example.smartparking: INFO
